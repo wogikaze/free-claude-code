@@ -12,6 +12,7 @@ from typing import Literal
 TransportType = Literal["openai_chat", "anthropic_messages"]
 
 # Default upstream base URLs (also re-exported via :mod:`providers.defaults`)
+CROFAI_DEFAULT_BASE = "https://crof.ai/v1"
 NVIDIA_NIM_DEFAULT_BASE = "https://integrate.api.nvidia.com/v1"
 # DeepSeek Anthropic-compatible Messages API (not OpenAI ``/v1`` chat completions).
 DEEPSEEK_ANTHROPIC_DEFAULT_BASE = "https://api.deepseek.com/anthropic"
@@ -40,6 +41,16 @@ class ProviderDescriptor:
 
 
 PROVIDER_CATALOG: dict[str, ProviderDescriptor] = {
+    "crofai": ProviderDescriptor(
+        provider_id="crofai",
+        transport_type="openai_chat",
+        credential_env="CROFAI_API_KEY",
+        credential_url="https://crof.ai",
+        credential_attr="crofai_api_key",
+        default_base_url=CROFAI_DEFAULT_BASE,
+        proxy_attr="crofai_proxy",
+        capabilities=("chat", "streaming", "tools", "thinking", "rate_limit"),
+    ),
     "nvidia_nim": ProviderDescriptor(
         provider_id="nvidia_nim",
         transport_type="openai_chat",

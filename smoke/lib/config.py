@@ -38,6 +38,7 @@ TARGET_ALIASES = {
 SECRET_KEY_PARTS = ("KEY", "TOKEN", "SECRET", "WEBHOOK", "AUTH")
 
 PROVIDER_SMOKE_DEFAULT_MODELS: dict[str, str] = {
+    "crofai": "crofai/glm-5.1",
     "nvidia_nim": "nvidia_nim/z-ai/glm4.7",
     "open_router": "open_router/stepfun/step-3.5-flash:free",
     "deepseek": "deepseek/deepseek-v4-pro",
@@ -173,6 +174,8 @@ class SmokeConfig:
         return bool(os.getenv(f"FCC_SMOKE_MODEL_{provider.upper()}"))
 
     def has_provider_configuration(self, provider: str) -> bool:
+        if provider == "crofai":
+            return bool(self.settings.crofai_api_key.strip())
         if provider == "nvidia_nim":
             return bool(self.settings.nvidia_nim_api_key.strip())
         if provider == "open_router":

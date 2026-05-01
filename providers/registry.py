@@ -32,6 +32,12 @@ ProviderFactory = Callable[[ProviderConfig, Settings], BaseProvider]
 PROVIDER_DESCRIPTORS: dict[str, ProviderDescriptor] = PROVIDER_CATALOG
 
 
+def _create_crofai(config: ProviderConfig, _settings: Settings) -> BaseProvider:
+    from providers.crofai import CrofAIProvider
+
+    return CrofAIProvider(config)
+
+
 def _create_nvidia_nim(config: ProviderConfig, settings: Settings) -> BaseProvider:
     from providers.nvidia_nim import NvidiaNimProvider
 
@@ -69,6 +75,7 @@ def _create_ollama(config: ProviderConfig, _settings: Settings) -> BaseProvider:
 
 
 PROVIDER_FACTORIES: dict[str, ProviderFactory] = {
+    "crofai": _create_crofai,
     "nvidia_nim": _create_nvidia_nim,
     "open_router": _create_open_router,
     "deepseek": _create_deepseek,

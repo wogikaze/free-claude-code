@@ -17,6 +17,7 @@ def _settings(**overrides):
         "model_opus": None,
         "model_sonnet": None,
         "model_haiku": None,
+        "crofai_api_key": "",
         "nvidia_nim_api_key": "",
         "open_router_api_key": "",
         "deepseek_api_key": "",
